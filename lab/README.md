@@ -2,6 +2,8 @@
 
 The math behind machine learning, written from scratch in plain JavaScript and runnable in the browser. No frameworks, no build step, no API keys.
 
+**[Open the live demo](https://abdullahsattorovv.github.io/EssentialMath/)**
+
 ![Gradient Lab: four optimizers on an ill-conditioned surface](docs/preview.png)
 
 | Demo | What it shows | How it is verified |

@@ -2,7 +2,7 @@
 
 **The math behind machine learning, runnable in your browser.** Optimizers, backpropagation, attention and value iteration, written from scratch and tested numerically.
 
-[Source and docs](lab/) · [Run it locally](lab/README.md#run-it)
+[**Live demo**](https://abdullahsattorovv.github.io/EssentialMath/) · [Source and docs](lab/) · [Run it locally](lab/README.md#run-it)
 
 ![Gradient Lab preview](lab/docs/preview.png)
 
