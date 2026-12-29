@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23132238'/%3E%3Cpath d='M5 7Q16 34 27 7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <title>Gradient Lab: the math behind machine learning, runnable</title>
+  <meta name="description" content="Optimizers, backpropagation, attention and value iteration written from scratch and runnable in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">Gradient Lab</a>
+    <nav>
+      <a href="#optimizers">Optimizers</a>
+      <a href="#network">Backprop</a>
+      <a href="#attention">Attention</a>
+      <a href="#rl">Value iteration</a>
+      <a href="https://github.com/AbdullahSattorovv/EssentialMath/tree/master/lab">Source</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="optimizers" class="hero">
+      <h1>Watch four optimizers find their way downhill</h1>
+      <p class="lede">The math behind machine learning, written from scratch and running in your browser. Click the surface to choose where they start.</p>
+      <div class="stage">
+        <canvas id="surface" width="760" height="520" role="img" aria-label="Contour plot with optimizer paths"></canvas>
+        <div class="panel">
+          <label>Surface <select id="surf"></select></label>
+          <label>Learning rate multiplier <output id="lrOut"></output><input id="lr" type="range" min="-1" max="1" step="0.05" value="0"></label>
+          <button id="race">Run again</button>
+          <table><thead><tr><th>Optimizer</th><th>Step size</th><th>Final loss</th></tr></thead><tbody id="scores"></tbody></table>
+          <p class="note">On the bowl, the largest curvature is 25, so plain gradient descent is stable only below a step size of 2/25 = 0.08. Push the slider right and watch it break.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="network">
+      <h2>Train a neural network with hand-written backpropagation</h2>
+      <p>No framework: the forward pass, the chain rule and the Adam update are a few dozen lines. Hollow points are held out, so the test accuracy is a fair one.</p>
+      <p class="math">∂L/∂W<sub>l</sub> = δ<sub>l</sub> a<sub>l−1</sub><sup>⊤</sup>,&ensp; δ<sub>l−1</sub> = (W<sub>l</sub><sup>⊤</sup> δ<sub>l</sub>) ⊙ (1 − a<sub>l−1</sub>²)</p>
+      <div class="stage">
+        <canvas id="boundary" width="520" height="520" role="img" aria-label="Decision boundary of the network"></canvas>
+        <div class="panel">
+          <label>Dataset <select id="data"><option value="moons">Two moons</option><option value="circles">Circles</option><option value="xor">XOR</option><option value="spiral">Spiral</option></select></label>
+          <label>Neurons per layer <output id="widthOut"></output><input id="width" type="range" min="2" max="16" value="8"></label>
+          <label>Hidden layers <output id="depthOut"></output><input id="depth" type="range" min="1" max="3" value="2"></label>
+          <div class="row"><button id="train">Train</button><button id="reset" class="quiet">Reset</button><button id="check" class="quiet">Check gradients</button></div>
+          <p id="stats" class="readout" aria-live="polite"></p>
+          <canvas id="loss" width="360" height="120" role="img" aria-label="Training loss over time"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="attention">
+      <h2>See what scaled dot-product attention computes</h2>
+      <p>The building block of the transformer. The weights here are random rather than trained, so read this as the mechanics, not as language understanding.</p>
+      <p class="math">Attention(Q, K, V) = softmax(QK<sup>⊤</sup> / √d) V</p>
+      <div class="stage">
+        <canvas id="heat" width="520" height="520" role="img" aria-label="Attention weight matrix"></canvas>
+        <div class="panel">
+          <label>Sentence (up to 10 words) <input id="sentence" type="text" value="the model learns which words to attend to"></label>
+          <label>Temperature <output id="tempOut"></output><input id="temp" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+          <label class="check"><input id="causal" type="checkbox"> Causal mask (no looking ahead)</label>
+          <label class="check"><input id="scale" type="checkbox" checked> Divide scores by √d</label>
+          <p id="entropy" class="readout" aria-live="polite"></p>
+          <p class="note">Each row sums to 1. Turn off the √d scaling to see the softmax saturate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rl">
+      <h2>Solve a grid world by value iteration</h2>
+      <p>The Bellman operator is a contraction, so the error shrinks by at least γ on every sweep. The plot shows the measured residual against that bound.</p>
+      <p class="math">V(s) ← max<sub>a</sub> Σ<sub>s′</sub> P(s′ | s, a) [ r + γ V(s′) ]</p>
+      <div class="stage">
+        <canvas id="grid" width="640" height="480" role="img" aria-label="Grid world values and policy"></canvas>
+        <div class="panel">
+          <label>Click a cell to place <select id="brush"><option value="1">Wall</option><option value="2">Goal (+1)</option><option value="3">Pit (−1)</option><option value="0">Empty</option></select></label>
+          <label>Discount γ <output id="gammaOut"></output><input id="gamma" type="range" min="0.5" max="0.99" step="0.01" value="0.95"></label>
+          <label>Slip probability <output id="slipOut"></output><input id="slip" type="range" min="0" max="0.6" step="0.05" value="0.2"></label>
+          <p id="sweeps" class="readout" aria-live="polite"></p>
+          <canvas id="residual" width="360" height="140" role="img" aria-label="Residual per sweep on a log scale"></canvas>
+          <p class="note">Solid line: measured residual. Dashed: first residual × γᵏ.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Original code in this lab is separate from the book it sits beside. For the theory, read <a href="https://github.com/yangyutu/EssentialMath"><i>Essentials of Mathematical Methods</i> by Yuguang Yang</a>.</p>
+  </footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
