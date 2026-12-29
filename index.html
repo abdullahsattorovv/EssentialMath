@@ -14,11 +14,15 @@
   <header class="top">
     <a class="brand" href="#">Gradient Lab</a>
     <nav aria-label="Lessons">
+      <span>Foundations</span>
       <a href="#optimizers">Optimization</a>
-      <a href="#digits">Vision model</a>
       <a href="#network">Backpropagation</a>
+      <a href="#digits">Vision model</a>
+      <span>Language models</span>
       <a href="#attention">Attention</a>
+      <a href="#induction">Interpretability</a>
       <a href="#sampling">Language sampling</a>
+      <span>Decision making</span>
       <a href="#rl">Reinforcement learning</a>
     </nav>
     <div class="progress"><progress id="progress" aria-label="Lesson progress"></progress><span id="progressText"></span>
@@ -27,9 +31,13 @@
   </header>
 
   <main>
-    <section id="optimizers" class="hero">
-      <h1>Learn how AI works by running it</h1>
-      <p class="lede">Six hands-on lessons, from gradient descent to language-model sampling. All computation happens in your browser.</p>
+    <div class="intro">
+      <h1>Learn how AI works by taking it apart</h1>
+      <p>Seven hands-on lessons, from gradient descent to the circuits inside a transformer. Every model runs in your browser.</p>
+      <p class="actions"><a class="primary" href="#induction">Open the interpretability lab</a> <a href="#optimizers">Start from the basics</a></p>
+    </div>
+
+    <section id="optimizers">
       <h2>Watch four optimizers find their way downhill</h2>
       <p>Click the surface to choose where they start.</p>
       <div class="stage">
@@ -40,6 +48,23 @@
           <button id="race">Run again</button>
           <table><thead><tr><th>Optimizer</th><th>Step size</th><th>Final loss</th></tr></thead><tbody id="scores"></tbody></table>
           <p class="note">On the bowl, the largest curvature is 25, so plain gradient descent is stable only below a step size of 2/25 = 0.08. Push the slider right and watch it break.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="network">
+      <h2>Train a neural network with hand-written backpropagation</h2>
+      <p>Hollow points are held out for testing.</p>
+      <p class="math">∂L/∂W<sub>l</sub> = δ<sub>l</sub> a<sub>l−1</sub><sup>⊤</sup>,&ensp; δ<sub>l−1</sub> = (W<sub>l</sub><sup>⊤</sup> δ<sub>l</sub>) ⊙ (1 − a<sub>l−1</sub>²)</p>
+      <div class="stage">
+        <canvas id="boundary" width="520" height="520" role="img" aria-label="Decision boundary of the network"></canvas>
+        <div class="panel">
+          <label>Dataset <select id="data"><option value="moons">Two moons</option><option value="circles">Circles</option><option value="xor">XOR</option><option value="spiral">Spiral</option></select></label>
+          <label>Neurons per layer <output id="widthOut"></output><input id="width" type="range" min="2" max="16" value="8"></label>
+          <label>Hidden layers <output id="depthOut"></output><input id="depth" type="range" min="1" max="3" value="2"></label>
+          <div class="row"><button id="train">Train</button><button id="reset" class="quiet">Reset</button><button id="check" class="quiet">Check gradients</button></div>
+          <p id="stats" class="readout" aria-live="polite"></p>
+          <canvas id="loss" width="360" height="120" role="img" aria-label="Training loss over time"></canvas>
         </div>
       </div>
     </section>
@@ -60,23 +85,6 @@
       <p id="summary" class="note"></p>
     </section>
 
-    <section id="network">
-      <h2>Train a neural network with hand-written backpropagation</h2>
-      <p>Hollow points are held out for testing.</p>
-      <p class="math">∂L/∂W<sub>l</sub> = δ<sub>l</sub> a<sub>l−1</sub><sup>⊤</sup>,&ensp; δ<sub>l−1</sub> = (W<sub>l</sub><sup>⊤</sup> δ<sub>l</sub>) ⊙ (1 − a<sub>l−1</sub>²)</p>
-      <div class="stage">
-        <canvas id="boundary" width="520" height="520" role="img" aria-label="Decision boundary of the network"></canvas>
-        <div class="panel">
-          <label>Dataset <select id="data"><option value="moons">Two moons</option><option value="circles">Circles</option><option value="xor">XOR</option><option value="spiral">Spiral</option></select></label>
-          <label>Neurons per layer <output id="widthOut"></output><input id="width" type="range" min="2" max="16" value="8"></label>
-          <label>Hidden layers <output id="depthOut"></output><input id="depth" type="range" min="1" max="3" value="2"></label>
-          <div class="row"><button id="train">Train</button><button id="reset" class="quiet">Reset</button><button id="check" class="quiet">Check gradients</button></div>
-          <p id="stats" class="readout" aria-live="polite"></p>
-          <canvas id="loss" width="360" height="120" role="img" aria-label="Training loss over time"></canvas>
-        </div>
-      </div>
-    </section>
-
     <section id="attention">
       <h2>See what scaled dot-product attention computes</h2>
       <p>The core operation of the transformer, shown with random, untrained weights.</p>
@@ -92,6 +100,19 @@
           <p class="note">Each row sums to 1. Turn off the √d scaling to see the softmax saturate.</p>
         </div>
       </div>
+    </section>
+
+    <section id="induction">
+      <h2>Find the circuit inside a trained transformer</h2>
+      <p>This 2-layer, 4-head transformer was trained from scratch to continue a repeating sequence. Switch heads off and see which ones it depends on.</p>
+      <div class="row"><button class="quiet" data-head="0.0" aria-pressed="true">Head 0.0: on</button><button class="quiet" data-head="0.1" aria-pressed="true">Head 0.1: on</button><button class="quiet" data-head="1.0" aria-pressed="true">Head 1.0: on</button><button class="quiet" data-head="1.1" aria-pressed="true">Head 1.1: on</button></div>
+      <p id="ablation" class="readout" aria-live="polite">Loading the model…</p>
+      <div class="row"><label>Block length <output id="periodOut"></output><input id="period" type="range" min="5" max="9" value="7"></label><button id="shuffle" class="quiet">New sequence</button></div>
+      <div id="tape" class="tape" aria-label="Input sequence"></div>
+      <p class="note">Green: the next symbol is predicted correctly. Red with underline: it is not.</p>
+      <div class="heads"><figure><canvas id="head-0.0" width="380" height="380" role="img" aria-label="Attention of head 0.0"></canvas><figcaption>Layer 0, head 0</figcaption></figure><figure><canvas id="head-0.1" width="380" height="380" role="img" aria-label="Attention of head 0.1"></canvas><figcaption>Layer 0, head 1</figcaption></figure><figure><canvas id="head-1.0" width="380" height="380" role="img" aria-label="Attention of head 1.0"></canvas><figcaption>Layer 1, head 0</figcaption></figure><figure><canvas id="head-1.1" width="380" height="380" role="img" aria-label="Attention of head 1.1"></canvas><figcaption>Layer 1, head 1</figcaption></figure></div>
+      <p id="cell" class="readout" aria-live="polite">Point at a square to read it. Rows attend to columns.</p>
+      <p><a href="https://github.com/AbdullahSattorovv/gradient-lab/blob/master/experiments/INDUCTION.md">Read the study: method, three seeds and limits</a></p>
     </section>
 
     <section id="sampling">

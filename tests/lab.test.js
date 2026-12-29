@@ -6,6 +6,7 @@ import { attention, softmax, embed, meanEntropy } from '../src/attention.js';
 import { GridWorld, CELL } from '../src/mdp.js';
 import { tokenize, nextCounts, distribution, sample } from '../src/lm.js';
 import { readFileSync } from 'node:fs';
+import { transformer, accuracy } from '../src/induction.js';
 import { predict, downsample } from '../src/digits.js';
 
 test('analytic surface gradients match finite differences', () => {
@@ -105,4 +106,14 @@ test('temperature, top-k and top-p reshape the distribution', () => {
   assert.equal(distribution(counts, { topK: 2 }).length, 2);
   assert.equal(distribution(counts, { topP: 0.5 }).length, 1);
   assert.equal(sample(distribution(counts), () => 0.95), 'c');
+});
+
+test('JavaScript transformer matches NumPy and depends on head 0.0', () => {
+  const load = (name) => JSON.parse(readFileSync(new URL(`../model/${name}.json`, import.meta.url)));
+  const model = load('induction');
+  const { tokens, logits } = load('induction_parity');
+  tokens.forEach((row, n) => transformer(model, row).logits.forEach((l, i) =>
+    l.forEach((v, k) => assert.ok(Math.abs(v - logits[n][i][k]) < 1e-6))));
+  assert.ok(accuracy(model, new Set()) > 0.98);
+  assert.ok(accuracy(model, new Set(['0.0'])) < 0.5);
 });

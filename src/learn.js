@@ -29,6 +29,13 @@ const LESSONS = {
     options: ['To save memory', 'To hide future words', 'To stop the softmax saturating'], answer: 2,
     why: 'Dot products grow with dimension, which pushes softmax toward one-hot rows.',
   },
+  induction: {
+    task: 'Switch off one head that drops accuracy below 50%.',
+    done: () => Number($('ablation').dataset.accuracy) < 0.5 && document.querySelectorAll('[data-head][aria-pressed="false"]').length === 1,
+    q: 'Switching off head 1.0 or head 1.1 alone does limited damage. What does that suggest?',
+    options: ['Layer 1 is unused', 'The two heads partly back each other up', 'The model memorised the test set'], answer: 1,
+    why: 'Removing one leaves the other to do much of the same job. Compare the result with both switched off.',
+  },
   sampling: {
     task: 'Set the temperature to 0.3 or lower.',
     done: () => Number($('lmTemp').value) <= 0.3,
