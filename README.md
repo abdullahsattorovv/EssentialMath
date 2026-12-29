@@ -1,6 +1,6 @@
 # Gradient Lab
 
-Interactive machine learning, built from scratch: a trained digit classifier, optimizers, backpropagation, attention and value iteration.
+An interactive AI course that runs in the browser: six lessons with from-scratch code, hands-on experiments, quizzes and progress tracking.
 
 **[Live demo](https://abdullahsattorovv.github.io/gradient-lab/)** · [Digit study and model card](experiments/README.md)
 
@@ -20,6 +20,7 @@ Interactive machine learning, built from scratch: a trained digit classifier, op
 | Optimizers | SGD, momentum, RMSProp and Adam, including the step-size stability limit | Gradients checked against finite differences |
 | Backpropagation | An MLP trained live with a held-out split | Gradient check |
 | Attention | Causal mask, temperature and √d scaling, using untrained weights | Rows are distributions and respect the mask |
+| Language sampling | Temperature, top-k and top-p on an n-gram model | Unit tests for backoff and filtering |
 | Value iteration | An editable grid world with a residual plot | Residual contracts by at least γ per sweep |
 
 ## Run it

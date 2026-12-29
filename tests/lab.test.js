@@ -4,6 +4,7 @@ import { SURFACES, trajectory } from '../src/optim.js';
 import { MLP, makeDataset } from '../src/mlp.js';
 import { attention, softmax, embed, meanEntropy } from '../src/attention.js';
 import { GridWorld, CELL } from '../src/mdp.js';
+import { tokenize, nextCounts, distribution, sample } from '../src/lm.js';
 import { readFileSync } from 'node:fs';
 import { predict, downsample } from '../src/digits.js';
 
@@ -90,4 +91,18 @@ test('downsample counts ink in 4x4 blocks', () => {
   const out = downsample(bitmap);
   assert.equal(out[1], 1);
   assert.equal(out.reduce((a, b) => a + b), 1);
+});
+
+test('n-gram model predicts from context and backs off for unseen words', () => {
+  const tokens = tokenize('The cat sat. The cat ran.');
+  assert.deepEqual([...nextCounts(tokens, ['the', 'cat']).keys()], ['sat', 'ran']);
+  assert.ok(nextCounts(tokens, ['zebra']).size > 1);
+});
+
+test('temperature, top-k and top-p reshape the distribution', () => {
+  const counts = new Map([['a', 6], ['b', 3], ['c', 1]]);
+  assert.ok(distribution(counts, { temperature: 0.1 })[0][1] > 0.99);
+  assert.equal(distribution(counts, { topK: 2 }).length, 2);
+  assert.equal(distribution(counts, { topP: 0.5 }).length, 1);
+  assert.equal(sample(distribution(counts), () => 0.95), 'c');
 });

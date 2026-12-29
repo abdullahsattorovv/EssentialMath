@@ -7,26 +7,31 @@
   <title>Gradient Lab: the math behind machine learning, runnable</title>
   <meta name="description" content="Optimizers, backpropagation, attention and value iteration written from scratch and runnable in your browser.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <a class="brand" href="#">Gradient Lab</a>
-    <nav>
-      <a href="#optimizers">Optimizers</a>
-      <a href="#digits">Digit model</a>
-      <a href="#network">Backprop</a>
+    <nav aria-label="Lessons">
+      <a href="#optimizers">Optimization</a>
+      <a href="#digits">Vision model</a>
+      <a href="#network">Backpropagation</a>
       <a href="#attention">Attention</a>
-      <a href="#rl">Value iteration</a>
-      <a href="https://github.com/AbdullahSattorovv/gradient-lab">Source</a>
+      <a href="#sampling">Language sampling</a>
+      <a href="#rl">Reinforcement learning</a>
     </nav>
+    <div class="progress"><progress id="progress" aria-label="Lesson progress"></progress><span id="progressText"></span>
+      <button id="forget" class="quiet">Reset progress</button></div>
+    <a class="source" href="https://github.com/AbdullahSattorovv/gradient-lab">Source on GitHub</a>
   </header>
 
   <main>
     <section id="optimizers" class="hero">
-      <h1>Watch four optimizers find their way downhill</h1>
-      <p class="lede">Click the surface to choose where they start.</p>
+      <h1>Learn how AI works by running it</h1>
+      <p class="lede">Six hands-on lessons, from gradient descent to language-model sampling. All computation happens in your browser.</p>
+      <h2>Watch four optimizers find their way downhill</h2>
+      <p>Click the surface to choose where they start.</p>
       <div class="stage">
         <canvas id="surface" width="760" height="520" role="img" aria-label="Contour plot with optimizer paths"></canvas>
         <div class="panel">
@@ -85,6 +90,27 @@
           <label class="check"><input id="scale" type="checkbox" checked> Divide scores by √d</label>
           <p id="entropy" class="readout" aria-live="polite"></p>
           <p class="note">Each row sums to 1. Turn off the √d scaling to see the softmax saturate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sampling">
+      <h2>Control how a language model picks the next word</h2>
+      <p>A small n-gram model counts word sequences in the text below. It is not a neural network, but temperature, top-k and top-p work on its probabilities the same way they do on an LLM’s.</p>
+      <p class="math">p<sub>i</sub> ∝ count<sub>i</sub><sup>1/T</sup></p>
+      <div class="stage">
+        <div class="panel">
+          <label>Training text <textarea id="corpus" rows="6">The model learns from data. The model makes a prediction. The loss measures the error. The gradient shows how to reduce the error. The model updates the weights. The model learns to predict the next word. A good model learns patterns, not noise.</textarea></label>
+          <label>Prompt <input id="prompt" type="text" value="the model"></label>
+          <p id="generated" class="readout" aria-live="polite"></p>
+          <div class="row"><button id="generate">Generate 20 words</button></div>
+        </div>
+        <div class="panel">
+          <label>Temperature <output id="lmTempOut"></output><input id="lmTemp" type="range" min="0.1" max="2" step="0.1" value="1"></label>
+          <label>Top-k <output id="topKOut"></output><input id="topK" type="range" min="1" max="10" value="10"></label>
+          <label>Top-p <output id="topPOut"></output><input id="topP" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+          <p class="note">Next-word probabilities. Click a word to add it to the prompt.</p>
+          <div id="next"></div>
         </div>
       </div>
     </section>
