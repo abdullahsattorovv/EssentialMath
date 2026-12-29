@@ -2,9 +2,9 @@
 
 Interactive machine learning, built from scratch: a trained digit classifier, optimizers, backpropagation, attention and value iteration.
 
-**[Live demo](https://abdullahsattorovv.github.io/gradient-lab/)** · [Code](lab/) · [Digit study](lab/experiments/README.md)
+**[Live demo](https://abdullahsattorovv.github.io/gradient-lab/)** · [Digit study and model card](experiments/README.md)
 
-![Gradient Lab preview](lab/docs/preview.png)
+![Gradient Lab preview](docs/preview.png)
 
 ## Highlights
 
@@ -12,14 +12,32 @@ Interactive machine learning, built from scratch: a trained digit classifier, op
 - **Robustness finding:** shift augmentation raises accuracy on shifted digits from 46.0% to 96.6%.
 - **Tested:** gradient checks and a JavaScript/NumPy parity test run in CI.
 
+## Demos
+
+| Demo | What it shows | How it is verified |
+|---|---|---|
+| Digit classifier | A NumPy-trained model running in the browser | Baselines, five seeds, held-out test, parity test |
+| Optimizers | SGD, momentum, RMSProp and Adam, including the step-size stability limit | Gradients checked against finite differences |
+| Backpropagation | An MLP trained live with a held-out split | Gradient check |
+| Attention | Causal mask, temperature and √d scaling, using untrained weights | Rows are distributions and respect the mask |
+| Value iteration | An editable grid world with a residual plot | Residual contracts by at least γ per sweep |
+
 ## Run it
 
+No build step and no API keys. Node 20 or newer.
+
 ```bash
-cd lab
 npm test
 npm run serve   # http://localhost:8000
 ```
 
-## Credits
+## Layout
 
-The project is in [`lab/`](lab/). The other files come from [*Essentials of Mathematical Methods*](https://github.com/yangyutu/EssentialMath) by Yuguang Yang, shared for non-commercial use with attribution under the author's Creative Commons terms.
+```
+src/            math modules and interface
+experiments/    training, evaluation and Python tests
+model/          exported weights and results
+tests/          JavaScript tests
+```
+
+Theory reference: [*Essentials of Mathematical Methods*](https://github.com/yangyutu/EssentialMath) by Yuguang Yang.

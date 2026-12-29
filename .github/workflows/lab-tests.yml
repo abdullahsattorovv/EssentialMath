@@ -1,13 +1,10 @@
-name: lab tests
-on:
-  push:
-    paths: ["lab/**", ".github/workflows/lab-tests.yml"]
-  pull_request:
-    paths: ["lab/**", ".github/workflows/lab-tests.yml"]
+name: tests
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   test:
+    if: github.ref != 'refs/heads/gh-pages'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +12,8 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-        working-directory: lab
   study:
+    if: github.ref != 'refs/heads/gh-pages'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +21,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r experiments/requirements.txt
-        working-directory: lab
       - run: python -m pytest experiments && python experiments/digits.py
-        working-directory: lab
