@@ -43,4 +43,4 @@ model/          exported weights and results
 tests/          JavaScript tests
 ```
 
-Theory reference: [*Essentials of Mathematical Methods*](https://github.com/yangyutu/EssentialMath) by Yuguang Yang.
+This repository is a fork of [EssentialMath](https://github.com/yangyutu/EssentialMath) by Yuguang Yang, used as a theory reference; the earlier commit history is his.
