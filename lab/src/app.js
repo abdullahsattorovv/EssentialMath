@@ -2,6 +2,7 @@ import { SURFACES, trajectory } from './optim.js';
 import { MLP, makeDataset } from './mlp.js';
 import { attention, embed, meanEntropy } from './attention.js';
 import { GridWorld, CELL } from './mdp.js';
+import { predict, downsample } from './digits.js';
 
 const $ = (id) => document.getElementById(id);
 const INK = '#132238';
@@ -226,6 +227,108 @@ function network() {
   reset();
 }
 
+// ---------- Digit recognizer ----------
+async function digits() {
+  const pad = $('pad');
+  const c = pad.getContext('2d', { willReadFrequently: true });
+  const load = async (name) => {
+    const res = await fetch(`model/${name}.json`);
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  };
+  let model;
+  let results;
+  try {
+    [model, results] = await Promise.all([load('digits'), load('results')]);
+  } catch {
+    $('guess').textContent = 'The model could not be loaded. Reload the page to try again.';
+    return;
+  }
+
+  const pct = (v) => `${(100 * v).toFixed(1)}%`;
+  const NAMES = {
+    majority: 'Always guess the most common digit',
+    logistic_regression: 'Logistic regression',
+    mlp: 'Neural network',
+    mlp_augmented: 'Neural network with shift augmentation (used here)',
+  };
+  $('results').innerHTML = Object.entries(results.models).map(([key, m]) =>
+    `<tr><td>${NAMES[key]}</td><td>${pct(m.test_mean)}${m.test_std ? ` ± ${pct(m.test_std)}` : ''}</td><td>${pct(m.shifted_mean)}</td></tr>`).join('');
+  const s = results.shipped;
+  $('summary').textContent = `The model running here scores ${pct(s.test_accuracy)} on ${results.split.test} test images (95% bootstrap interval ${pct(s.ci95[0])} to ${pct(s.ci95[1])}). Network rows are means over five seeds.`;
+
+  const bars = (p) => {
+    $('probs').innerHTML = p.map((v, d) => `<li><span>${d}</span><i style="width:${100 * v}%"></i><span>${(100 * v).toFixed(0)}%</span></li>`).join('');
+  };
+
+  function read() {
+    const { width: S } = pad;
+    const alpha = c.getImageData(0, 0, S, S).data;
+    let [x0, y0, x1, y1] = [S, S, -1, -1];
+    for (let y = 0; y < S; y++) {
+      for (let x = 0; x < S; x++) {
+        if (alpha[(y * S + x) * 4 + 3] > 127) {
+          [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
+        }
+      }
+    }
+    if (x1 < 0) return;
+    // Scale the ink's bounding box to fill 32x32, keeping its aspect ratio.
+    const w = x1 - x0 + 1;
+    const h = y1 - y0 + 1;
+    const k = 32 / Math.max(w, h);
+    const small = Object.assign(document.createElement('canvas'), { width: 32, height: 32 });
+    const sc = small.getContext('2d');
+    sc.drawImage(pad, x0, y0, w, h, (32 - w * k) / 2, (32 - h * k) / 2, w * k, h * k);
+    const px = sc.getImageData(0, 0, 32, 32).data;
+    const x = downsample(Array.from({ length: 1024 }, (_, i) => px[i * 4 + 3] > 100));
+
+    const view = $('seen').getContext('2d');
+    view.clearRect(0, 0, 8, 8);
+    x.forEach((v, i) => {
+      view.fillStyle = `rgba(19,34,56,${v})`;
+      view.fillRect(i % 8, Math.floor(i / 8), 1, 1);
+    });
+    const p = predict(model, x);
+    const best = p.indexOf(Math.max(...p));
+    $('guess').textContent = `The model reads this as ${best}, with ${(100 * p[best]).toFixed(0)}% confidence.`;
+    bars(p);
+  }
+
+  let last = null;
+  const at = (e) => pointer(pad, e).map((v) => v * pad.width);
+  const stroke = (from, to) => {
+    c.lineCap = 'round';
+    c.lineWidth = 24;
+    c.strokeStyle = INK;
+    c.beginPath();
+    c.moveTo(...from);
+    c.lineTo(...to);
+    c.stroke();
+  };
+  pad.onpointerdown = (e) => {
+    pad.setPointerCapture(e.pointerId);
+    last = at(e);
+    stroke(last, last);
+  };
+  pad.onpointermove = (e) => {
+    if (!last) return;
+    const next = at(e);
+    stroke(last, next);
+    last = next;
+  };
+  pad.onpointerup = pad.onpointercancel = () => {
+    if (last) read();
+    last = null;
+  };
+  $('clear').onclick = () => {
+    c.clearRect(0, 0, pad.width, pad.height);
+    $('seen').getContext('2d').clearRect(0, 0, 8, 8);
+    $('probs').innerHTML = '';
+    $('guess').textContent = 'Draw a digit from 0 to 9.';
+  };
+}
+
 // ---------- Attention ----------
 function attentionView() {
   const canvas = $('heat');
@@ -333,3 +436,4 @@ optimizers();
 network();
 attentionView();
 gridWorld();
+digits();
