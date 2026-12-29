@@ -6,6 +6,7 @@ import { predict, downsample } from './digits.js';
 
 import { tokenize, nextCounts, distribution, sample } from './lm.js';
 import { lessons } from './learn.js';
+import { interpretability, trackSection } from './lab.js';
 
 const $ = (id) => document.getElementById(id);
 const INK = '#132238';
@@ -475,4 +476,6 @@ network();
 attentionView();
 gridWorld();
 digits();
+interpretability();
 lessons();
+trackSection();
