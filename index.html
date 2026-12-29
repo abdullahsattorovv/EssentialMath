@@ -19,14 +19,14 @@
       <a href="#network">Backprop</a>
       <a href="#attention">Attention</a>
       <a href="#rl">Value iteration</a>
-      <a href="https://github.com/AbdullahSattorovv/EssentialMath/tree/master/lab">Source</a>
+      <a href="https://github.com/AbdullahSattorovv/gradient-lab/tree/master/lab">Source</a>
     </nav>
   </header>
 
   <main>
     <section id="optimizers" class="hero">
       <h1>Watch four optimizers find their way downhill</h1>
-      <p class="lede">The math behind machine learning, written from scratch and running in your browser. Click the surface to choose where they start.</p>
+      <p class="lede">Click the surface to choose where they start.</p>
       <div class="stage">
         <canvas id="surface" width="760" height="520" role="img" aria-label="Contour plot with optimizer paths"></canvas>
         <div class="panel">
@@ -41,7 +41,7 @@
 
     <section id="digits">
       <h2>Draw a digit and test a trained model</h2>
-      <p>A one-hidden-layer network written in NumPy and trained on 1,078 images of 8×8 pixels. It was trained on other people's handwriting, so expect more mistakes on yours than on the test set.</p>
+      <p>A small NumPy network trained on 1,078 images of 8×8 pixels. Expect more mistakes on your handwriting than on the test set.</p>
       <div class="stage">
         <canvas id="pad" width="280" height="280" role="img" aria-label="Drawing pad for one digit"></canvas>
         <div class="panel">
@@ -57,7 +57,7 @@
 
     <section id="network">
       <h2>Train a neural network with hand-written backpropagation</h2>
-      <p>No framework: the forward pass, the chain rule and the Adam update are a few dozen lines. Hollow points are held out, so the test accuracy is a fair one.</p>
+      <p>Hollow points are held out for testing.</p>
       <p class="math">∂L/∂W<sub>l</sub> = δ<sub>l</sub> a<sub>l−1</sub><sup>⊤</sup>,&ensp; δ<sub>l−1</sub> = (W<sub>l</sub><sup>⊤</sup> δ<sub>l</sub>) ⊙ (1 − a<sub>l−1</sub>²)</p>
       <div class="stage">
         <canvas id="boundary" width="520" height="520" role="img" aria-label="Decision boundary of the network"></canvas>
@@ -74,7 +74,7 @@
 
     <section id="attention">
       <h2>See what scaled dot-product attention computes</h2>
-      <p>The building block of the transformer. The weights here are random rather than trained, so read this as the mechanics, not as language understanding.</p>
+      <p>The core operation of the transformer, shown with random, untrained weights.</p>
       <p class="math">Attention(Q, K, V) = softmax(QK<sup>⊤</sup> / √d) V</p>
       <div class="stage">
         <canvas id="heat" width="520" height="520" role="img" aria-label="Attention weight matrix"></canvas>
@@ -91,7 +91,7 @@
 
     <section id="rl">
       <h2>Solve a grid world by value iteration</h2>
-      <p>The Bellman operator is a contraction, so the error shrinks by at least γ on every sweep. The plot shows the measured residual against that bound.</p>
+      <p>The residual shrinks by at least γ on every sweep.</p>
       <p class="math">V(s) ← max<sub>a</sub> Σ<sub>s′</sub> P(s′ | s, a) [ r + γ V(s′) ]</p>
       <div class="stage">
         <canvas id="grid" width="640" height="480" role="img" aria-label="Grid world values and policy"></canvas>
@@ -108,7 +108,7 @@
   </main>
 
   <footer>
-    <p>Original code in this lab is separate from the book it sits beside. For the theory, read <a href="https://github.com/yangyutu/EssentialMath"><i>Essentials of Mathematical Methods</i> by Yuguang Yang</a>.</p>
+    <p>Theory reference: <a href="https://github.com/yangyutu/EssentialMath"><i>Essentials of Mathematical Methods</i> by Yuguang Yang</a>.</p>
   </footer>
   <script type="module" src="src/app.js"></script>
 </body>
