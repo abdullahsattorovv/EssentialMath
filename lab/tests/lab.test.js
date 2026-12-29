@@ -4,6 +4,8 @@ import { SURFACES, trajectory } from '../src/optim.js';
 import { MLP, makeDataset } from '../src/mlp.js';
 import { attention, softmax, embed, meanEntropy } from '../src/attention.js';
 import { GridWorld, CELL } from '../src/mdp.js';
+import { readFileSync } from 'node:fs';
+import { predict, downsample } from '../src/digits.js';
 
 test('analytic surface gradients match finite differences', () => {
   const h = 1e-6;
@@ -73,4 +75,19 @@ test('value iteration contracts by at least gamma and finds the goal', () => {
   }
   assert.equal(policy[3], 1); // left of the goal: move right
   assert.ok(V[3] > V[15]);
+});
+
+test('JavaScript inference matches the NumPy model', () => {
+  const load = (name) => JSON.parse(readFileSync(new URL(`../model/${name}.json`, import.meta.url)));
+  const model = load('digits');
+  const { x, p } = load('parity');
+  x.forEach((row, n) => predict(model, row).forEach((v, k) => assert.ok(Math.abs(v - p[n][k]) < 1e-3)));
+});
+
+test('downsample counts ink in 4x4 blocks', () => {
+  const bitmap = new Array(1024).fill(false);
+  for (let y = 0; y < 4; y++) for (let x = 4; x < 8; x++) bitmap[y * 32 + x] = true;
+  const out = downsample(bitmap);
+  assert.equal(out[1], 1);
+  assert.equal(out.reduce((a, b) => a + b), 1);
 });

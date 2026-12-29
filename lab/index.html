@@ -15,6 +15,7 @@
     <a class="brand" href="#">Gradient Lab</a>
     <nav>
       <a href="#optimizers">Optimizers</a>
+      <a href="#digits">Digit model</a>
       <a href="#network">Backprop</a>
       <a href="#attention">Attention</a>
       <a href="#rl">Value iteration</a>
@@ -36,6 +37,22 @@
           <p class="note">On the bowl, the largest curvature is 25, so plain gradient descent is stable only below a step size of 2/25 = 0.08. Push the slider right and watch it break.</p>
         </div>
       </div>
+    </section>
+
+    <section id="digits">
+      <h2>Draw a digit and test a trained model</h2>
+      <p>A one-hidden-layer network written in NumPy and trained on 1,078 images of 8×8 pixels. It was trained on other people's handwriting, so expect more mistakes on yours than on the test set.</p>
+      <div class="stage">
+        <canvas id="pad" width="280" height="280" role="img" aria-label="Drawing pad for one digit"></canvas>
+        <div class="panel">
+          <div class="row"><button id="clear" class="quiet">Clear</button><canvas id="seen" width="8" height="8" role="img" aria-label="The 8 by 8 image the model receives"></canvas><span class="note">What the model sees</span></div>
+          <p id="guess" class="readout" aria-live="polite">Draw a digit from 0 to 9.</p>
+          <ol id="probs" start="0"></ol>
+        </div>
+      </div>
+      <h3>How well does it work?</h3>
+      <div class="scroll"><table><thead><tr><th>Model</th><th>Test accuracy</th><th>Shifted by one pixel</th></tr></thead><tbody id="results"></tbody></table></div>
+      <p id="summary" class="note"></p>
     </section>
 
     <section id="network">

@@ -1,0 +1,75 @@
+{
+  "split": {
+    "train": 1078,
+    "validation": 359,
+    "test": 360
+  },
+  "models": {
+    "majority": {
+      "test_mean": 0.10277777777777777,
+      "test_std": 0.0,
+      "shifted_mean": 0.10277777777777777
+    },
+    "logistic_regression": {
+      "test_mean": 0.9694444444444444,
+      "test_std": 0.0,
+      "shifted_mean": 0.41736111111111107
+    },
+    "mlp": {
+      "test_mean": 0.9761111111111112,
+      "test_std": 0.003767961101736247,
+      "shifted_mean": 0.4604166666666666,
+      "width": 64,
+      "weight_decay": 0.0001
+    },
+    "mlp_augmented": {
+      "test_mean": 0.982777777777778,
+      "test_std": 0.004082482904638667,
+      "shifted_mean": 0.9658333333333333,
+      "width": 64,
+      "weight_decay": 0.0001
+    }
+  },
+  "shipped": {
+    "test_accuracy": 0.9805555555555555,
+    "ci95": [
+      0.9638888888888889,
+      0.9944444444444445
+    ],
+    "temperature": 0.5700000000000001,
+    "ece_before": 0.013184885853883863,
+    "ece_after": 0.013250933259107336,
+    "noise_accuracy": {
+      "0.1": 0.9638888888888889,
+      "0.2": 0.9194444444444444,
+      "0.3": 0.8083333333333333
+    },
+    "confusions": [
+      {
+        "true": 8,
+        "predicted": 1,
+        "count": 1
+      },
+      {
+        "true": 5,
+        "predicted": 8,
+        "count": 1
+      },
+      {
+        "true": 5,
+        "predicted": 6,
+        "count": 1
+      },
+      {
+        "true": 3,
+        "predicted": 9,
+        "count": 1
+      },
+      {
+        "true": 3,
+        "predicted": 7,
+        "count": 1
+      }
+    ]
+  }
+}
