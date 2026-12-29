@@ -50,3 +50,13 @@ footer p { background: var(--paper); }
   .stage { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+#pad { max-width: 320px; justify-self: center; cursor: crosshair; touch-action: none; border-color: var(--ink); }
+#seen { width: 64px; height: 64px; image-rendering: pixelated; }
+.row .note { align-self: center; }
+#probs { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+#probs li { display: grid; grid-template-columns: 1.5ch 1fr 5ch; gap: 8px; align-items: center; font-size: .9rem; }
+#probs i { height: 8px; background: var(--blue); }
+h3 { font-family: var(--serif); margin: 28px 0 8px; }
+.scroll { overflow-x: auto; }
+section > p.note { margin-top: 12px; }
