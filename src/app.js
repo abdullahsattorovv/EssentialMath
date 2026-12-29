@@ -4,6 +4,9 @@ import { attention, embed, meanEntropy } from './attention.js';
 import { GridWorld, CELL } from './mdp.js';
 import { predict, downsample } from './digits.js';
 
+import { tokenize, nextCounts, distribution, sample } from './lm.js';
+import { lessons } from './learn.js';
+
 const $ = (id) => document.getElementById(id);
 const INK = '#132238';
 const BLUE = '#1f5fd1';
@@ -432,8 +435,44 @@ function gridWorld() {
   run();
 }
 
+// ---------- Language sampling ----------
+function sampling() {
+  const next = () => {
+    const options = { temperature: Number($('lmTemp').value), topK: Number($('topK').value), topP: Number($('topP').value) };
+    const counts = nextCounts(tokenize($('corpus').value), tokenize($('prompt').value));
+    return counts.size ? distribution(counts, options) : [];
+  };
+  const append = (word) => { $('prompt').value = `${$('prompt').value} ${word}`.trim(); };
+  function render() {
+    for (const id of ['lmTemp', 'topK', 'topP']) $(`${id}Out`).textContent = $(id).value;
+    const items = next();
+    $('next').replaceChildren(...items.slice(0, 8).map(([word, p]) => {
+      const button = document.createElement('button');
+      button.className = 'bar';
+      button.style.setProperty('--p', `${100 * p}%`);
+      button.textContent = `${word}  ${(100 * p).toFixed(0)}%`;
+      button.onclick = () => { append(word); render(); };
+      return button;
+    }));
+    if (!items.length) $('next').textContent = 'Add some training text to see predictions.';
+  }
+  $('generate').onclick = () => {
+    for (let i = 0; i < 20; i++) {
+      const items = next();
+      if (!items.length) break;
+      append(sample(items));
+    }
+    $('generated').textContent = $('prompt').value;
+    render();
+  };
+  for (const id of ['corpus', 'prompt', 'lmTemp', 'topK', 'topP']) $(id).oninput = render;
+  render();
+}
+
 optimizers();
+sampling();
 network();
 attentionView();
 gridWorld();
 digits();
+lessons();
