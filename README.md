@@ -1,3 +1,15 @@
+# Gradient Lab
+
+**The math behind machine learning, runnable in your browser.** Optimizers, backpropagation, attention and value iteration, written from scratch and tested numerically.
+
+[Source and docs](lab/) · [Run it locally](lab/README.md#run-it)
+
+![Gradient Lab preview](lab/docs/preview.png)
+
+Gradient Lab lives in [`lab/`](lab/) and is my addition to this fork. Everything below describes the upstream book, which is not my work.
+
+---
+
 # Essentials of Mathematical Methods
 
 > **Attribution:** This repository is a fork of [yangyutu/EssentialMath](https://github.com/yangyutu/EssentialMath). The book, PDFs, and original code are the upstream author's work; I did not author or maintain them. Use the upstream repository as the authoritative source and check its terms before reusing the material.
